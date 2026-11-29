@@ -1,0 +1,36 @@
+{
+  "name": "Gantry Robot bốc xếp hàng hóa nặng",
+  "model": "ADSRB05",
+  "category": "thiet-bi-day-nghe",
+  "sub": "",
+  "date": "2026-11-30",
+  "isNew": false,
+  "featured": false,
+  "bestseller": false,
+  "images": [
+    "/uploads/pasted-image-1795973144777.webp"
+  ],
+  "summary": "Gantry Robot bốc xếp hàng hóa nặng",
+  "description": "",
+  "highlights": [],
+  "specs": [
+    {
+      "label": "Nhà sản xuất",
+      "value": "Công ty TNHH Giải pháp Tự Động Hoá ADS"
+    },
+    {
+      "label": "Xuất xứ",
+      "value": "Việt Nam"
+    },
+    {
+      "label": "Tình trạng",
+      "value": "Mới 100%"
+    },
+    {
+      "label": "Tiêu chuẩn",
+      "value": "ISO 9001:2015, ISO 14001:2015"
+    }
+  ],
+  "relatedProducts": [],
+  "relatedPosts": []
+}
