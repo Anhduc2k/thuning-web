@@ -7,11 +7,13 @@
   "isNew": true,
   "featured": false,
   "bestseller": false,
+  "price": null,
   "images": [
     "/uploads/pasted-image-1793362219977.webp"
   ],
   "summary": "Robot xếp pallet tải 150KG",
   "description": "Robot bốc xếp pallet với tải 75KG, đa dạng ứng dụng\n\nGiao diện tiếng Việt, dễ dàng teaching, vận hành hàng ngày đơn giản",
+  "highlights": [],
   "specs": [
     {
       "label": "Nhà sản xuất",
@@ -24,10 +26,6 @@
     {
       "label": "Tình trạng",
       "value": "Mới 100%"
-    },
-    {
-      "label": "Tiêu chuẩn",
-      "value": "ISO 9001:2015, ISO 14001:2015"
     }
   ],
   "relatedProducts": [],
