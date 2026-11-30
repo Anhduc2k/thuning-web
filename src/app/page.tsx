@@ -39,14 +39,6 @@ export default function Home() {
       <BannerSlider banners={banners} />
       <JsonLd data={websiteLd} />
       <section className="border-b border-line">
-        <div className="mx-auto max-w-7xl px-4 pt-10">
-          <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{site.name}</h1>
-          <p className="mt-3 max-w-4xl leading-relaxed text-steel">
-            {site.legalName} (ADS) thiết kế, chế tạo và lắp đặt robot xếp dỡ pallet, tủ điện điều khiển, thiết bị điện công nghiệp
-            và triển khai dự án tự động hoá cho nhà máy, xưởng sản xuất. Thiết bị do kỹ sư Việt Nam chế tạo tại xưởng ở {site.address},
-            tư vấn cấu hình miễn phí, giao hàng, lắp đặt và bảo hành toàn quốc.
-          </p>
-        </div>
         <ul className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
           {promises.map((p) => (
             <li key={p.title} className="reveal flex gap-4">
