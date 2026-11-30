@@ -7,7 +7,10 @@
   "isNew": false,
   "featured": false,
   "bestseller": false,
-  "images": [],
+  "price": null,
+  "images": [
+    "/uploads/pasted-image-1796044587405.webp"
+  ],
   "summary": "",
   "description": "Tủ biến tần đầy đủ các cấp công suất",
   "highlights": [],
