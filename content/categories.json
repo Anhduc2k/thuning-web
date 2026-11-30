@@ -30,10 +30,16 @@
         "icon": "robot"
       },
       {
-        "id": "phong-thuc-hanh-vi-mach-tich-hop",
-        "slug": "rb75",
-        "name": "Robot Xếp Bao xuống Pallet - Tải 75kg",
-        "icon": "robot"
+        "id": "3fs5ojmhrbdonmq6fykao2ce7u",
+        "slug": "ads-rb03",
+        "name": "Robot khớp xếp pallet tốc độ cao tải 120kg",
+        "icon": ""
+      },
+      {
+        "id": "hxb4ehgqyfeafgfoqp2aofshbe",
+        "slug": "ads-rb06",
+        "name": "Robot khớp xếp dỡ tải nặng 300kg",
+        "icon": ""
       },
       {
         "id": "phong-thuc-hanh-may-dien",
@@ -48,16 +54,10 @@
         "icon": "gear"
       },
       {
-        "id": "3fs5ojmhrbdonmq6fykao2ce7u",
-        "slug": "ads-rb03",
-        "name": "Robot khớp xếp pallet tốc độ cao tải 120kg",
-        "icon": ""
-      },
-      {
-        "id": "hxb4ehgqyfeafgfoqp2aofshbe",
-        "slug": "ads-rb06",
-        "name": "Robot khớp xếp dỡ tải nặng 300kg",
-        "icon": ""
+        "id": "phong-thuc-hanh-vi-mach-tich-hop",
+        "slug": "rb75",
+        "name": "Robot Xếp Bao xuống Pallet - Tải 75kg",
+        "icon": "robot"
       }
     ]
   },
