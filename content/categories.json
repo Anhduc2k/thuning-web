@@ -46,6 +46,18 @@
         "slug": "robot-ray",
         "name": "Robot kết hợp ray trượt - xếp dỡ palet nhiều vị trí",
         "icon": "gear"
+      },
+      {
+        "id": "3fs5ojmhrbdonmq6fykao2ce7u",
+        "slug": "ads-rb03",
+        "name": "Robot khớp xếp pallet tốc độ cao tải 120kg",
+        "icon": ""
+      },
+      {
+        "id": "hxb4ehgqyfeafgfoqp2aofshbe",
+        "slug": "ads-rb06",
+        "name": "Robot khớp xếp dỡ tải nặng 300kg",
+        "icon": ""
       }
     ]
   },
