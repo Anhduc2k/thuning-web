@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMeta("Tuyển dụng", `Cơ hội việc l
 const teams = [
   ["Kỹ thuật điện – tự động hóa", "Thiết kế mạch, lập trình PLC, đi dây tủ điện và chạy thử thiết bị."],
   ["Cơ khí chế tạo", "Vẽ thiết kế 2D/3D, gia công, hàn và lắp ráp máy, băng tải."],
-  ["Kinh doanh – dự án", "Tư vấn cho trường và nhà máy, lập báo giá, theo dõi hợp đồng."],
+  ["Kinh doanh – dự án", "Xây dựng mối quan hệ khách hàng, tư vấn cho khách hàng, lập báo giá, theo dõi hợp đồng."],
 ];
 
 export default function CareersPage() {
