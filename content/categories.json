@@ -26,7 +26,7 @@
       {
         "id": "phong-thuc-hanh-dien-tu",
         "slug": "rb150",
-        "name": "Robot Xếp Bao xuống Pallet - Tải 150kg - 300kg",
+        "name": "Robot Xếp Bao xuống Pallet - Tải 75kg - 400kg",
         "icon": "robot"
       },
       {
@@ -52,12 +52,6 @@
         "slug": "robot-ray",
         "name": "Robot kết hợp ray trượt - xếp dỡ palet nhiều vị trí",
         "icon": "gear"
-      },
-      {
-        "id": "phong-thuc-hanh-vi-mach-tich-hop",
-        "slug": "rb75",
-        "name": "Robot Xếp Bao xuống Pallet - Tải 75kg",
-        "icon": "robot"
       }
     ]
   },
