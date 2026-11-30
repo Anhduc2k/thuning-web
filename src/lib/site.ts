@@ -53,6 +53,17 @@ export const organizationLd = {
   sameAs: [site.facebook, site.youtube],
 };
 
+// Tên website hiển thị trên Google (site name).
+export const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  name: site.name,
+  alternateName: ["ADS", "ADS Tech", site.legalName],
+  url: `${site.url}/`,
+  publisher: { "@id": `${site.url}/#org` },
+};
+
 export function breadcrumbLd(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
