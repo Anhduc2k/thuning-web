@@ -190,5 +190,30 @@
       }
     ],
     "subs": []
+  },
+  {
+    "id": "737rcddngvhqbaqhrqigvxjo54",
+    "slug": "sua-may",
+    "name": "Sửa chữa máy móc công nghiệp",
+    "icon": "gear",
+    "intro": "Sửa chữa - cải tạo máy móc, dây chuyền tự động hóa - nâng cao năng suất và hiệu quả hoạt động",
+    "heroTitle": "",
+    "heroText": "",
+    "slideImage": "",
+    "highlights": [
+      {
+        "text": "Kỹ thuật viên giàu kinh nghiệm",
+        "icon": ""
+      },
+      {
+        "text": "Giải pháp tối ưu, nhanh chóng",
+        "icon": ""
+      },
+      {
+        "text": "Giá thành cạnh tranh",
+        "icon": ""
+      }
+    ],
+    "subs": []
   }
 ]
