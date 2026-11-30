@@ -103,6 +103,7 @@ export function loadContent(categories: Category[], root = process.cwd()) {
     if (models.has(model)) fail(where, "model", `"${model}" trùng với ${models.get(model)}`);
     models.set(model, where);
     for (const k of ["isNew", "featured", "bestseller"]) if (o[k] !== undefined && typeof o[k] !== "boolean") fail(where, k, "phải là có/không");
+    if (o.price !== undefined && o.price !== null && o.price !== "" && !(typeof o.price === "number" && o.price > 0)) fail(where, "price", "phải là số dương (VNĐ)");
     const specs = list(where, o, "specs").map((s) => {
       const r = (s ?? {}) as Record<string, unknown>;
       return { label: str(where, r, "label")!, value: str(where, r, "value")! };
@@ -117,6 +118,7 @@ export function loadContent(categories: Category[], root = process.cwd()) {
       isNew: o.isNew as boolean | undefined,
       featured: o.featured as boolean | undefined,
       bestseller: o.bestseller as boolean | undefined,
+      price: typeof o.price === "number" ? o.price : undefined,
       images: list(where, o, "images").map((v) => image(where, "images", v)),
       summary: str(where, o, "summary", false),
       description: str(where, o, "description", false),

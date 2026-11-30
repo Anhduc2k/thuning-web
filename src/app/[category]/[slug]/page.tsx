@@ -94,7 +94,8 @@ export default async function Page({ params, searchParams }: PageProps<"/[catego
         </nav>
       </div>
 
-      <JsonLd data={{
+      {/* Google chỉ chấp nhận Product khi có offers (giá); sản phẩm "Liên hệ" thì bỏ để không bị báo lỗi. */}
+      {p.price && <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "Product",
         name: p.name,
@@ -105,7 +106,16 @@ export default async function Page({ params, searchParams }: PageProps<"/[catego
         ...(p.images?.length && { image: p.images.map((i) => site.url + i) }),
         brand: { "@type": "Brand", name: site.name },
         manufacturer: { "@id": `${site.url}/#org` },
-      }} />
+        offers: {
+          "@type": "Offer",
+          price: p.price,
+          priceCurrency: "VND",
+          availability: "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
+          url: `${site.url}/${c.slug}/${p.slug}`,
+          seller: { "@id": `${site.url}/#org` },
+        },
+      }} />}
       <JsonLd data={breadcrumbLd([
         { name: c.name, path: `/${c.slug}` },
         ...(p.sub && subLabel ? [{ name: subLabel, path: `/${c.slug}/${p.sub}` }] : []),
@@ -128,7 +138,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[catego
             <h1 className="mt-2 text-3xl font-bold leading-tight tracking-tight md:text-[2.25rem]">{p.name}</h1>
             {p.summary && <p className="mt-3 leading-relaxed text-steel">{p.summary}</p>}
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <p>Giá: <span className="text-xl font-bold text-brand">Liên hệ</span></p>
+              <p>Giá: <span className="text-xl font-bold text-brand">{p.price ? `${p.price.toLocaleString("vi-VN")} ₫` : "Liên hệ"}</span></p>
               <p className="flex items-center gap-1.5 text-sm text-green-700"><span className="size-2 rounded-full bg-green-600" />Còn hàng</p>
             </div>
 
