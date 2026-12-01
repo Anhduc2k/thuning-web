@@ -35,17 +35,22 @@ export async function generateMetadata({ params }: PageProps<"/[category]/[slug]
   const path = `/${category}/${slug}`;
   if (r.sub) {
     const n = getProducts().filter((p) => p.sub === r.sub!.slug).length;
-    return pageMeta(r.sub.name, `${r.sub.name}: ${n} thiết bị thực hành do xưởng tự thiết kế, sản xuất. Lắp đặt, tập huấn giáo viên và bảo hành toàn quốc.`, path);
+    return pageMeta(r.sub.name, `${r.sub.name}: ${n} thiết bị do xưởng tự thiết kế, sản xuất tại Việt Nam. Lắp đặt, bàn giao và bảo hành toàn quốc.`, path, "website", undefined, r.c.name);
   }
   const p = r.product!;
-  return pageMeta(
-    p.name,
-    p.summary ||
-    `${p.name} (mã ${p.model}) – ${subName(r.c, p.sub) ?? r.c.name}. Sản xuất tại Việt Nam, giao hàng và lắp đặt toàn quốc. Gọi ${site.phoneDisplay} để nhận báo giá.`,
-    path,
-    "website",
-    p.images?.[0],
-  );
+  return pageMeta(p.name, productDescription(p, subName(r.c, p.sub) ?? r.c.name), path, "website", p.images?.[0], r.c.name);
+}
+
+// Mô tả hiện dưới tiêu đề trên Google. Tóm tắt chỉ lặp lại tên (hoặc trống) thì lấy đoạn đầu bài mô tả, cuối cùng mới dùng câu mẫu.
+function productDescription(p: NonNullable<ReturnType<typeof getProduct>>, group: string) {
+  const fallback = `${p.name} (mã ${p.model}) – ${group}. Sản xuất tại Việt Nam, giao hàng và lắp đặt toàn quốc. Gọi ${site.phoneDisplay} để nhận báo giá.`;
+  if (p.summary && p.summary.length >= 80) return p.summary;
+  const text = (p.description ?? "")
+    .replace(/[#*_>`[\]|]|\(.*?\)/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length < 80) return fallback;
+  return text.length <= 160 ? text : text.slice(0, text.lastIndexOf(" ", 157)) + "…";
 }
 
 export default async function Page({ params, searchParams }: PageProps<"/[category]/[slug]">) {

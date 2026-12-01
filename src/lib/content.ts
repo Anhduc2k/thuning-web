@@ -5,7 +5,7 @@ import type { Post } from "./posts";
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // Đường dẫn tĩnh của site: danh mục trùng tên sẽ đè mất trang.
-const RESERVED = ["admin", "uploads", "gioi-thieu", "lien-he", "tuyen-dung", "tin-tuc", "chinh-sach", "tim-kiem"];
+const RESERVED = ["admin", "uploads", "gioi-thieu", "lien-he", "tuyen-dung", "tin-tuc", "chinh-sach", "tim-kiem", "og"];
 
 // Đọc mọi file JSON trong content/<dir> (do CMS /admin ghi), slug = tên file.
 function readCollection(root: string, dir: string) {

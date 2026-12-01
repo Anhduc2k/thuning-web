@@ -3,7 +3,8 @@ import Link from "next/link";
 import { PageHead } from "@/components/catalog";
 import { Icon } from "@/components/icons";
 import { categories } from "@/lib/catalog";
-import { pageMeta, site } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbLd, pageMeta, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta("Giới thiệu", `${site.legalName}: ${site.tagline}. Quy trình khảo sát, thiết kế, chế tạo và lắp đặt.`, "/gioi-thieu");
 
@@ -18,6 +19,7 @@ const steps = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Giới thiệu", path: "/gioi-thieu" }])} />
       <PageHead title={`Về ${site.name}`} crumbs={[{ label: "Giới thiệu" }]}>
         <p className="mt-4 max-w-2xl leading-relaxed text-steel">{site.legalName}. {site.tagline}.</p>
       </PageHead>

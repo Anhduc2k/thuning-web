@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { PageHead } from "@/components/catalog";
 import { Icon } from "@/components/icons";
 import { LeadForm } from "@/components/lead-form";
-import { pageMeta, site } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbLd, pageMeta, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta("Liên hệ", `Địa chỉ, hotline ${site.phoneDisplay}, email và bản đồ đến ${site.legalName}.`, "/lien-he");
 
@@ -16,6 +17,7 @@ export default function ContactPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Liên hệ", path: "/lien-he" }])} />
       <PageHead title="Liên hệ" crumbs={[{ label: "Liên hệ" }]} />
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-12 lg:grid-cols-2">
         <div>

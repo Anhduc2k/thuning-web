@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} – ${site.tagline}`, template: `%s | ${site.name}` },
   description: `${site.legalName}: ${site.tagline}. Thiết kế, chế tạo và lắp đặt tại xưởng, giao hàng toàn quốc.`,
-  openGraph: { type: "website", locale: "vi_VN", siteName: site.name, images: ["/logo.png"] },
+  openGraph: { type: "website", locale: "vi_VN", siteName: site.name, images: [`/og?${new URLSearchParams({ title: site.name, kicker: "Robot xếp dỡ · Thiết bị điện · Tủ điện · Tự động hóa" })}`] },
   verification: { google: "A-EBYsaUojeynS1sktRcCHRFoJMhL9QEZK8Pt3dwn_c" },
 };
 

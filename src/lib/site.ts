@@ -26,14 +26,16 @@ export function pageMeta(
   path: string,
   type: "website" | "article" = "website",
   image?: string,
+  kicker?: string,
 ): Metadata {
-  const images = [image ?? "/logo.png"];
+  // Không có ảnh riêng thì dùng ảnh chia sẻ tự sinh (src/app/og/route.tsx) thay vì logo vuông nhỏ.
+  const images = [image ?? `/og?${new URLSearchParams({ title, ...(kicker && { kicker }) })}`];
   return {
     title,
     description,
     alternates: { canonical: path },
     openGraph: { type, locale: "vi_VN", siteName: site.name, title, description, url: path, images },
-    twitter: { card: image ? "summary_large_image" : "summary", title, description, images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 

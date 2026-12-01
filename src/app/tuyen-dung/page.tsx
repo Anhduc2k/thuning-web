@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/catalog";
-import { pageMeta, site } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbLd, pageMeta, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta("Tuyển dụng", `Cơ hội việc làm kỹ thuật điện, tự động hóa, cơ khí và kinh doanh tại ${site.legalName}.`, "/tuyen-dung");
 
@@ -14,6 +15,7 @@ const teams = [
 export default function CareersPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Tuyển dụng", path: "/tuyen-dung" }])} />
       <PageHead title="Tuyển dụng" crumbs={[{ label: "Tuyển dụng" }]}>
         <p className="mt-4 max-w-2xl leading-relaxed text-steel"></p>
       </PageHead>
