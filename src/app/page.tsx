@@ -4,7 +4,7 @@ import { ProductGrid, Sidebar } from "@/components/catalog";
 import { BannerSlider } from "@/components/banner-slider";
 import { Icon } from "@/components/icons";
 import { categories } from "@/lib/catalog";
-import { getProducts } from "@/lib/products";
+import { getProducts, getProjects } from "@/lib/products";
 import { formatDate, getPosts } from "@/lib/posts";
 import { JsonLd } from "@/components/json-ld";
 import { pageMeta, site, websiteLd } from "@/lib/site";
@@ -33,6 +33,7 @@ const banners = [
 export default function Home() {
   const newest = getProducts().filter((p) => p.isNew).slice(0, 9);
   const vocational = categories[0];
+  const projects = getProjects();
 
   return (
     <>
@@ -101,6 +102,42 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      {projects.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 py-16">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
+            <h2 className="text-2xl font-bold tracking-tight md:text-3xl">Dự án kỹ thuật</h2>
+          </div>
+          {/* Bật/tắt và thứ tự: CMS → Sản phẩm → "Hiện ở mục Dự án kỹ thuật", "Thứ tự trong Dự án kỹ thuật". */}
+          <ul className="grid gap-5 md:grid-cols-2">
+            {projects.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/${p.category}/${p.slug}`} className="group grid h-full overflow-hidden rounded-lg border border-line bg-panel transition duration-300 hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-[0_16px_32px_-16px_rgb(22_33_43/0.35)] sm:grid-cols-2">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-white sm:aspect-auto sm:min-h-56">
+                    {p.images?.[0] ? (
+                      <Image src={p.images[0]} alt={p.name} fill sizes="(min-width:1024px) 320px, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                    ) : (
+                      <div className="bg-drafting grid h-full place-items-center">
+                        <Icon name="robot" className="size-14 stroke-[1.2] text-drafting" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex flex-col p-5 md:p-6">
+                    <h3 className="text-lg font-semibold leading-snug transition-colors group-hover:text-brand">{p.name}</h3>
+                    {p.summary && <p className="mt-3 line-clamp-2 leading-relaxed text-steel">{p.summary}</p>}
+                    <p className="mt-auto flex items-center justify-between pt-5 text-sm text-steel">
+                      Xem chi tiết
+                      <span className="grid size-9 place-items-center rounded-full bg-brand text-white transition-transform group-hover:translate-x-1">
+                        <Icon name="chevron" className="size-3.5" />
+                      </span>
+                    </p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <Section title="Tin tức và hướng dẫn" href="/tin-tuc" more="Xem tất cả bài viết">
         <div className="grid gap-8 md:grid-cols-3">

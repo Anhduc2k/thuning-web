@@ -57,6 +57,8 @@ collections:
       - { name: isNew, label: Gắn nhãn Mới, widget: boolean, default: false }
       - { name: featured, label: Sản phẩm nổi bật, widget: boolean, default: false }
       - { name: bestseller, label: Bán chạy, widget: boolean, default: false }
+      - { name: project, label: Hiện ở mục Dự án kỹ thuật (trang chủ), widget: boolean, default: false, hint: "Bật để sản phẩm hiện trong mục Dự án kỹ thuật trên trang chủ (tối đa 6 mục)." }
+      - { name: projectOrder, label: Thứ tự trong Dự án kỹ thuật, widget: number, value_type: int, min: 1, required: false, hint: "Số nhỏ hiện trước (1, 2, 3…). Để trống thì xếp sau cùng, theo ngày đăng mới nhất." }
       - { name: price, label: "Giá (VNĐ, để trống = Liên hệ)", widget: number, value_type: int, min: 1, required: false }
       - { name: images, label: Ảnh sản phẩm, widget: image, multiple: true, required: false, choose_url: false, hint: "Ảnh đầu tiên là ảnh đại diện. Nên dùng ảnh vuông, nền trắng, rộng 1200–1600px (JPG/PNG/WebP)." }
       - { name: summary, label: Mô tả ngắn, widget: text, required: false, hint: "1–2 câu, hiện dưới tên sản phẩm và trên Google." }

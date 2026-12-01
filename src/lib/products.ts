@@ -15,6 +15,12 @@ export function getContent() {
 
 export const getProducts = () => getContent().products;
 
+// Mục "Dự án kỹ thuật" trang chủ: sản phẩm bật cờ project; thứ tự nhỏ trước, không có thứ tự thì sau cùng (giữ thứ tự mới nhất).
+export function getProjects(n = 6) {
+  const order = (p: Product) => p.projectOrder ?? Infinity;
+  return getProducts().filter((p) => p.project).sort((a, b) => order(a) - order(b)).slice(0, n);
+}
+
 export const getProduct = (slug: string) => getProducts().find((p) => p.slug === slug);
 
 export function productIcon(p: Product): IconName {

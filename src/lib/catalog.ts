@@ -27,6 +27,8 @@ export type Product = {
   isNew?: boolean;
   featured?: boolean;
   bestseller?: boolean;
+  project?: boolean; // hiện ở mục "Dự án kỹ thuật" trang chủ
+  projectOrder?: number; // thứ tự trong mục đó, nhỏ trước; trống = sau cùng
   price?: number; // VNĐ; trống = "Liên hệ" (khi đó không xuất dữ liệu Product cho Google)
   date: string; // YYYY-MM-DD, dùng cho sắp xếp "Mới nhất"
   images?: string[]; // đường dẫn trong /public, ví dụ "/uploads/plc-s7-1200.jpg"; ảnh đầu = ảnh đại diện

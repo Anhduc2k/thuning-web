@@ -102,8 +102,9 @@ export function loadContent(categories: Category[], root = process.cwd()) {
     const model = str(where, o, "model")!;
     if (models.has(model)) fail(where, "model", `"${model}" trùng với ${models.get(model)}`);
     models.set(model, where);
-    for (const k of ["isNew", "featured", "bestseller"]) if (o[k] !== undefined && typeof o[k] !== "boolean") fail(where, k, "phải là có/không");
+    for (const k of ["isNew", "featured", "bestseller", "project"]) if (o[k] !== undefined && typeof o[k] !== "boolean") fail(where, k, "phải là có/không");
     if (o.price !== undefined && o.price !== null && o.price !== "" && !(typeof o.price === "number" && o.price > 0)) fail(where, "price", "phải là số dương (VNĐ)");
+    if (o.projectOrder !== undefined && o.projectOrder !== null && o.projectOrder !== "" && !(Number.isInteger(o.projectOrder) && (o.projectOrder as number) > 0)) fail(where, "projectOrder", "phải là số nguyên dương");
     const specs = list(where, o, "specs").map((s) => {
       const r = (s ?? {}) as Record<string, unknown>;
       return { label: str(where, r, "label")!, value: str(where, r, "value")! };
@@ -118,6 +119,8 @@ export function loadContent(categories: Category[], root = process.cwd()) {
       isNew: o.isNew as boolean | undefined,
       featured: o.featured as boolean | undefined,
       bestseller: o.bestseller as boolean | undefined,
+      project: o.project as boolean | undefined,
+      projectOrder: typeof o.projectOrder === "number" ? o.projectOrder : undefined,
       price: typeof o.price === "number" ? o.price : undefined,
       images: list(where, o, "images").map((v) => image(where, "images", v)),
       summary: str(where, o, "summary", false),
