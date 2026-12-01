@@ -7,6 +7,8 @@
   "isNew": false,
   "featured": false,
   "bestseller": false,
+  "project": true,
+  "projectOrder": null,
   "price": null,
   "images": [
     "/uploads/pasted-image-1796045608935.webp"
