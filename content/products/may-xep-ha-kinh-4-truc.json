@@ -1,5 +1,5 @@
 {
-  "name": "Máy xếp hạ kính 4 trục",
+  "name": "Robot xếp hạ kính 4 trục",
   "model": "TD-154",
   "category": "thiet-bi-khac",
   "sub": "",
@@ -7,6 +7,9 @@
   "isNew": false,
   "featured": false,
   "bestseller": false,
+  "project": true,
+  "projectOrder": null,
+  "price": null,
   "images": [
     "/uploads/pasted-image-1793868524892.webp"
   ],
