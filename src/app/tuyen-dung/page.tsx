@@ -17,7 +17,7 @@ export default function CareersPage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: "Tuyển dụng", path: "/tuyen-dung" }])} />
       <PageHead title="Tuyển dụng" crumbs={[{ label: "Tuyển dụng" }]}>
-        <p className="mt-4 max-w-2xl leading-relaxed text-white/70"></p>
+        <p className="mt-4 max-w-2xl leading-relaxed text-steel"></p>
       </PageHead>
       <div className="mx-auto max-w-7xl px-4 py-12">
         <h2 className="text-2xl font-bold tracking-tight">Các bộ phận thường xuyên tuyển</h2>

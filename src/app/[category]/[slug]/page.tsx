@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { Breadcrumb, Listing, ListingFallback, PageHead, ProductGrid, ProductMorph, ProductVisual, Sidebar } from "@/components/catalog";
+import { Listing, ListingFallback, PageHead, ProductGrid, ProductMorph, ProductVisual, Sidebar } from "@/components/catalog";
 import { Gallery, Zoom } from "@/components/gallery";
 import { Icon, iconOr } from "@/components/icons";
 import { LeadForm } from "@/components/lead-form";
@@ -88,9 +88,15 @@ export default async function Page({ params, searchParams }: PageProps<"/[catego
   return (
     <>
       <div className="border-b border-line bg-panel">
-        <div className="mx-auto max-w-7xl px-4 py-3">
-          <Breadcrumb items={[{ href: `/${c.slug}`, label: c.name }, ...(p.sub && subLabel ? [{ href: `/${c.slug}/${p.sub}`, label: subLabel }] : []), { label: p.name }]} />
-        </div>
+        <nav aria-label="Đường dẫn" className="mx-auto max-w-7xl px-4 py-3 text-sm text-steel">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li><Link href="/" className="hover:text-ink">Trang chủ</Link></li>
+            <li className="flex items-center gap-1.5"><Icon name="chevron" className="size-3" /><Link href={`/${c.slug}`} className="hover:text-ink">{c.name}</Link></li>
+            {p.sub && subLabel && (
+              <li className="flex items-center gap-1.5"><Icon name="chevron" className="size-3" /><Link href={`/${c.slug}/${p.sub}`} className="hover:text-ink">{subLabel}</Link></li>
+            )}
+          </ol>
+        </nav>
       </div>
 
       {/* Google chỉ chấp nhận Product khi có offers (giá); sản phẩm "Liên hệ" thì bỏ để không bị báo lỗi. */}
@@ -127,7 +133,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[catego
           ) : (
             <ProductMorph slug={p.slug}>
               <Zoom className="self-start">
-                <ProductVisual product={p} className="aspect-square rounded-lg border border-line" sizes="(min-width:1024px) 1200px, 100vw" priority />
+                <ProductVisual product={p} className="aspect-square border border-line" sizes="(min-width:1024px) 1200px, 100vw" priority />
               </Zoom>
             </ProductMorph>
           )}
@@ -142,11 +148,11 @@ export default async function Page({ params, searchParams }: PageProps<"/[catego
             </div>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <a href="#bao-gia" className="flex h-14 flex-col items-center justify-center rounded-md bg-brand text-white transition hover:-translate-y-0.5 hover:bg-brand-dark active:translate-y-0">
+              <a href="#bao-gia" className="flex h-14 flex-col items-center justify-center rounded-md bg-brand text-white hover:bg-brand-dark">
                 <span className="font-semibold">Nhận báo giá</span>
                 <span className="text-xs text-white/80">Để lại số điện thoại, tư vấn miễn phí</span>
               </a>
-              <a href={`tel:${site.phone}`} className="flex h-14 items-center justify-center gap-2 rounded-md border-2 border-ink font-semibold transition hover:-translate-y-0.5 hover:bg-ink hover:text-white active:translate-y-0">
+              <a href={`tel:${site.phone}`} className="flex h-14 items-center justify-center gap-2 rounded-md border-2 border-ink font-semibold hover:bg-ink hover:text-white">
                 <Icon name="phone" className="size-5" />Gọi {site.phoneDisplay}
               </a>
             </div>
@@ -161,7 +167,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[catego
             )}
 
             <h2 className="mt-6 font-semibold">Thông số chung</h2>
-            <dl className="mt-3 divide-y divide-line overflow-hidden rounded-lg border border-line text-sm">
+            <dl className="mt-3 divide-y divide-line border border-line text-sm">
               {specs.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[140px_1fr] gap-3 px-4 py-2.5">
                   <dt className="text-steel">{k}</dt>
@@ -187,7 +193,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[catego
             )}
           </section>
 
-          <section id="bao-gia" className="scroll-mt-32 self-start rounded-lg bg-ink p-6 text-white md:p-8">
+          <section id="bao-gia" className="scroll-mt-32 bg-ink p-6 text-white md:p-8">
             <h2 className="text-xl font-bold">Nhận báo giá thiết bị</h2>
             <p className="mt-1 text-sm text-white/70">Chúng tôi gọi lại trong giờ làm việc để xác nhận cấu hình và gửi báo giá.</p>
             <div className="mt-5">
@@ -204,8 +210,8 @@ export default async function Page({ params, searchParams }: PageProps<"/[catego
                 <li key={o.slug}>
                   <Link href={`/tin-tuc/${o.slug}`} className="group block">
                     {o.image && (
-                      <div className="relative mb-3 aspect-video overflow-hidden rounded-lg bg-panel">
-                        <Image src={o.image} alt="" fill sizes="(min-width:768px) 400px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                      <div className="relative mb-3 aspect-video overflow-hidden bg-panel">
+                        <Image src={o.image} alt="" fill sizes="(min-width:768px) 400px, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
                       </div>
                     )}
                     <p className="text-sm text-steel"><time dateTime={o.date}>{formatDate(o.date)}</time> · {o.topic}</p>
@@ -221,12 +227,6 @@ export default async function Page({ params, searchParams }: PageProps<"/[catego
           <h2 className="mb-6 border-b-2 border-ink pb-3 text-xl font-bold">Sản phẩm tương tự</h2>
           <ProductGrid items={relatedProducts(p)} />
         </section>
-      </div>
-
-      {/* Thanh hành động cố định trên điện thoại: luôn thấy nút báo giá khi đọc mô tả dài. */}
-      <div className="cta-bar fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-line bg-white/95 p-3 backdrop-blur lg:hidden">
-        <a href="#bao-gia" className="flex h-11 items-center justify-center rounded-md bg-brand text-sm font-semibold text-white active:bg-brand-dark">Nhận báo giá</a>
-        <a href={`tel:${site.phone}`} className="flex h-11 items-center justify-center gap-1.5 rounded-md border-2 border-ink text-sm font-semibold active:bg-ink active:text-white"><Icon name="phone" className="size-4" />Gọi ngay</a>
       </div>
     </>
   );

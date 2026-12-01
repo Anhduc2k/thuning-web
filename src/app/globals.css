@@ -122,6 +122,11 @@ html {
 
 /* Hiện dần khi cuộn tới: dùng animation-timeline của trình duyệt (Chrome, Edge, Safari 26), không cần JS. */
 @supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
   /* Header đổ bóng nhẹ khi trang đã cuộn xuống. */
   .site-header {
     animation: header-lift linear both;
@@ -129,6 +134,7 @@ html {
     animation-range: 0 120px;
   }
 }
+@keyframes reveal { from { opacity: 0; transform: translateY(28px) scale(0.98); } }
 @keyframes header-lift { to { box-shadow: 0 6px 20px -12px rgb(22 33 43 / 0.35); } }
 
 /* Ô tìm kiếm, menu mobile: hiện ra khi mở <details>. */
@@ -207,9 +213,3 @@ html {
 .hero-word { display: inline-block; animation: hero-word 0.55s var(--ease-out) var(--d, 0s) both; }
 @keyframes hero-word { from { opacity: 0; transform: translateY(0.45em) rotateX(-40deg); filter: blur(6px); } }
 @media (prefers-reduced-motion: reduce) { .hero-swap, .hero-word { animation: none; } }
-
-/* Trang chi tiết có thanh hành động dưới đáy (điện thoại): đẩy nút Zalo/gọi và chân trang lên khỏi thanh. */
-@media (width < 64rem) {
-  body:has(.cta-bar) .floating { bottom: 5rem; }
-  body:has(.cta-bar) { padding-bottom: 4.5rem; }
-}
