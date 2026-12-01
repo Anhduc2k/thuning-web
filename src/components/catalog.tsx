@@ -12,7 +12,7 @@ export function ProductVisual({ product, className = "", sizes = "300px", priori
   if (img) {
     return (
       <div className={`relative overflow-hidden bg-white ${className}`}>
-        <Image src={img} alt={product.name} fill sizes={sizes} priority={priority} className="object-contain transition-transform duration-500 ease-out group-hover:scale-105" />
+        <Image src={img} alt={product.name} fill sizes={sizes} priority={priority} className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
       </div>
     );
   }
@@ -31,15 +31,19 @@ export function ProductMorph({ slug, children }: { slug: string; children: React
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <Link href={`/${product.category}/${product.slug}`} className="reveal group flex flex-col border border-line bg-white transition duration-300 ease-out hover:-translate-y-1 hover:border-ink hover:shadow-[0_12px_24px_-12px_rgb(22_33_43/0.35)]">
+    <Link href={`/${product.category}/${product.slug}`} className="group flex flex-col overflow-hidden rounded-lg border border-line bg-white transition duration-300 ease-out hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-[0_16px_32px_-16px_rgb(22_33_43/0.35)]">
       <div className="relative">
         <ProductMorph slug={product.slug}><ProductVisual product={product} className="aspect-[4/3]" /></ProductMorph>
-        <span className="absolute left-0 top-0 bg-white px-2 py-1 font-mono text-xs text-steel">{product.model}</span>
-        {product.isNew && <span className="absolute right-2 top-2 bg-brand px-1.5 py-0.5 text-xs font-semibold text-white">Mới</span>}
+        {product.isNew && <span className="absolute right-2 top-2 rounded bg-brand px-1.5 py-0.5 text-xs font-semibold text-white">Mới</span>}
       </div>
-      <div className="flex flex-1 flex-col gap-3 border-t border-line p-4">
-        <h3 className="line-clamp-3 text-[15px] sm:line-clamp-2 font-semibold leading-snug group-hover:text-brand">{product.name}</h3>
-        <span className="mt-auto text-sm text-steel">Giá: <span className="font-semibold text-brand">Liên hệ</span></span>
+      {/* Mã model chuyển xuống thân thẻ: trước đây nằm đè lên góc ảnh. */}
+      <div className="flex flex-1 flex-col gap-2 border-t border-line p-4">
+        <p className="font-mono text-xs text-steel">{product.model}</p>
+        <h3 className="line-clamp-3 text-[15px] font-semibold leading-snug transition-colors group-hover:text-brand sm:line-clamp-2">{product.name}</h3>
+        <span className="mt-auto flex items-center justify-between pt-2 text-sm text-steel">
+          <span>Giá: <span className="font-semibold text-brand">Liên hệ</span></span>
+          <Icon name="chevron" className="size-3.5 text-brand transition-transform group-hover:translate-x-1" />
+        </span>
       </div>
     </Link>
   );
@@ -53,15 +57,16 @@ export function ProductGrid({ items, cols = 4 }: { items: Product[]; cols?: 3 | 
   );
 }
 
-export function Breadcrumb({ items }: { items: { href?: string; label: string }[] }) {
+export function Breadcrumb({ items, dark }: { items: { href?: string; label: string }[]; dark?: boolean }) {
+  const hover = dark ? "transition-colors hover:text-white" : "hover:text-ink";
   return (
-    <nav aria-label="Đường dẫn" className="text-sm text-steel">
+    <nav aria-label="Đường dẫn" className={`text-sm ${dark ? "text-white/60" : "text-steel"}`}>
       <ol className="flex flex-wrap items-center gap-1.5">
-        <li><Link href="/" className="hover:text-ink">Trang chủ</Link></li>
+        <li><Link href="/" className={hover}>Trang chủ</Link></li>
         {items.map((it) => (
           <li key={it.label} className="flex items-center gap-1.5">
             <Icon name="chevron" className="size-3" />
-            {it.href ? <Link href={it.href} className="hover:text-ink">{it.label}</Link> : <span aria-current="page" className="font-medium text-ink">{it.label}</span>}
+            {it.href ? <Link href={it.href} className={hover}>{it.label}</Link> : <span aria-current="page" className={`font-medium ${dark ? "text-white" : "text-ink"}`}>{it.label}</span>}
           </li>
         ))}
       </ol>
@@ -71,12 +76,12 @@ export function Breadcrumb({ items }: { items: { href?: string; label: string }[
 
 export function PageHead({ title, crumbs, children }: { title: string; crumbs: { href?: string; label: string }[]; children?: React.ReactNode }) {
   return (
-    // Giấy can bản vẽ như hero trang chủ; vạch cam dưới tiêu đề.
-    <div className="bg-drafting border-b border-drafting/20 text-ink">
+    // Dải than chì phẳng (cùng tông mục robot trang chủ); vạch cam dưới tiêu đề. Chữ con dùng text-white/70.
+    <div className="bg-ink text-white">
       <div className="mx-auto max-w-7xl px-4 py-10 md:py-14">
-        <Breadcrumb items={crumbs} />
-        <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight md:text-[2.5rem] md:leading-tight">{title}</h1>
-        <span aria-hidden className="mt-4 block h-1 w-14 bg-brand" />
+        <Breadcrumb items={crumbs} dark />
+        <h1 className="mt-5 max-w-3xl text-3xl font-bold tracking-tight md:text-[2.75rem] md:leading-tight">{title}</h1>
+        <span aria-hidden className="mt-5 block h-1 w-14 rounded-full bg-brand" />
         {children}
       </div>
     </div>
@@ -85,7 +90,7 @@ export function PageHead({ title, crumbs, children }: { title: string; crumbs: {
 
 export function CategoryTree({ active, activeSub }: { active?: string; activeSub?: string }) {
   return (
-    <nav aria-label="Danh mục sản phẩm" className="tree border border-line">
+    <nav aria-label="Danh mục sản phẩm" className="tree overflow-hidden rounded-lg border border-line">
       <h2 className="border-b border-l-4 border-line border-l-brand px-4 py-3 font-bold">Danh mục sản phẩm</h2>
       <ul className="divide-y divide-line">
         {categories.map((c) => (
@@ -121,7 +126,7 @@ export function CategoryTree({ active, activeSub }: { active?: string; activeSub
 
 export function HotlineBox() {
   return (
-    <div className="bg-brand p-5 text-white">
+    <div className="rounded-lg bg-brand p-5 text-white">
       <p className="text-sm text-white/80">Cần tư vấn cấu hình hoặc báo giá?</p>
       <a href={`tel:${site.phone}`} className="mt-1 block text-2xl font-bold tracking-tight hover:underline">{site.phoneDisplay}</a>
       <p className="mt-1 text-sm text-white/80">Gọi hoặc nhắn Zalo, kể cả ngoài giờ hành chính.</p>
@@ -155,7 +160,7 @@ export async function Listing({ basePath, category, sub, searchParams }: { baseP
 
   if (!total) {
     return (
-      <div className="border border-dashed border-line p-10 text-center">
+      <div className="rounded-lg border border-dashed border-line p-10 text-center">
         <p className="font-semibold">{search ? `Không tìm thấy thiết bị khớp “${search}”.` : "Danh mục này đang cập nhật sản phẩm."}</p>
         <p className="mt-1 text-steel">Gọi {site.phoneDisplay} để được tư vấn thiết bị theo yêu cầu.</p>
       </div>
@@ -178,7 +183,7 @@ export async function Listing({ basePath, category, sub, searchParams }: { baseP
       {pages > 1 && (
         <nav aria-label="Phân trang" className="mt-8 flex justify-center gap-1.5">
           {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-            <Link key={n} href={href(sort, n)} aria-current={n === page ? "page" : undefined} className="grid size-10 place-items-center border border-line text-sm hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-white">
+            <Link key={n} href={href(sort, n)} aria-current={n === page ? "page" : undefined} className="grid size-10 place-items-center rounded-md border border-line text-sm hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-white">
               {n}
             </Link>
           ))}
@@ -189,5 +194,5 @@ export async function Listing({ basePath, category, sub, searchParams }: { baseP
 }
 
 export function ListingFallback() {
-  return <div className="grid grid-cols-2 gap-4 md:grid-cols-3">{Array.from({ length: 6 }, (_, i) => <div key={i} className="aspect-[4/5] animate-pulse bg-panel" />)}</div>;
+  return <div className="grid grid-cols-2 gap-4 md:grid-cols-3">{Array.from({ length: 6 }, (_, i) => <div key={i} className="aspect-[4/5] animate-pulse rounded-lg bg-panel" />)}</div>;
 }
