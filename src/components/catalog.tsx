@@ -53,15 +53,16 @@ export function ProductGrid({ items, cols = 4 }: { items: Product[]; cols?: 3 | 
   );
 }
 
-export function Breadcrumb({ items }: { items: { href?: string; label: string }[] }) {
+export function Breadcrumb({ items, dark }: { items: { href?: string; label: string }[]; dark?: boolean }) {
+  const hover = dark ? "transition-colors hover:text-white" : "hover:text-ink";
   return (
-    <nav aria-label="Đường dẫn" className="text-sm text-steel">
+    <nav aria-label="Đường dẫn" className={`text-sm ${dark ? "text-white/60" : "text-steel"}`}>
       <ol className="flex flex-wrap items-center gap-1.5">
-        <li><Link href="/" className="hover:text-ink">Trang chủ</Link></li>
+        <li><Link href="/" className={hover}>Trang chủ</Link></li>
         {items.map((it) => (
           <li key={it.label} className="flex items-center gap-1.5">
             <Icon name="chevron" className="size-3" />
-            {it.href ? <Link href={it.href} className="hover:text-ink">{it.label}</Link> : <span aria-current="page" className="font-medium text-ink">{it.label}</span>}
+            {it.href ? <Link href={it.href} className={hover}>{it.label}</Link> : <span aria-current="page" className={`font-medium ${dark ? "text-white" : "text-ink"}`}>{it.label}</span>}
           </li>
         ))}
       </ol>
@@ -71,12 +72,12 @@ export function Breadcrumb({ items }: { items: { href?: string; label: string }[
 
 export function PageHead({ title, crumbs, children }: { title: string; crumbs: { href?: string; label: string }[]; children?: React.ReactNode }) {
   return (
-    // Giấy can bản vẽ như hero trang chủ; vạch cam dưới tiêu đề.
-    <div className="bg-drafting border-b border-drafting/20 text-ink">
+    // Dải than chì phẳng; vạch cam dưới tiêu đề. Chữ con (children) dùng text-white/70.
+    <div className="bg-ink text-white">
       <div className="mx-auto max-w-7xl px-4 py-10 md:py-14">
-        <Breadcrumb items={crumbs} />
-        <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight md:text-[2.5rem] md:leading-tight">{title}</h1>
-        <span aria-hidden className="mt-4 block h-1 w-14 bg-brand" />
+        <Breadcrumb items={crumbs} dark />
+        <h1 className="mt-5 max-w-3xl text-3xl font-bold tracking-tight md:text-[2.75rem] md:leading-tight">{title}</h1>
+        <span aria-hidden className="mt-5 block h-1 w-14 rounded-full bg-brand" />
         {children}
       </div>
     </div>
