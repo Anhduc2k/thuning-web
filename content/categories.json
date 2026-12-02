@@ -114,7 +114,7 @@
     "name": "Servo, Hộp số, Động cơ bước",
     "icon": "gear",
     "intro": "Bộ động cơ đi kèm driver và cáp kết nối; Các loại hộp số như hộp số trục vít NMRV, hộp số mâm xoay, hộp số hành tinh",
-    "heroTitle": "Servo, Hộp số",
+    "heroTitle": "Servo, Hộp số, Động cơ bươc",
     "heroText": "Bộ động cơ đi kèm driver và cáp kết nối; Các loại hộp số như hộp số trục vít NMRV, hộp số mâm xoay, hộp số hành tinh",
     "slideImage": "/uploads/pasted-image-1793850696434.webp",
     "highlights": [
@@ -144,8 +144,14 @@
       },
       {
         "id": "3j637m2ekraovmyen64nwh7f6y",
-        "slug": "servo-step",
-        "name": "Servo - Động cơ bước",
+        "slug": "servo",
+        "name": "Servo",
+        "icon": ""
+      },
+      {
+        "id": "l7nbvsnalrbvnekpzexyjte5fi",
+        "slug": "step",
+        "name": "Động cơ bước",
         "icon": ""
       }
     ]
