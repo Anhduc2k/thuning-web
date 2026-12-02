@@ -145,13 +145,13 @@
       {
         "id": "3j637m2ekraovmyen64nwh7f6y",
         "slug": "servo",
-        "name": "Servo",
+        "name": "AC Servo",
         "icon": ""
       },
       {
         "id": "l7nbvsnalrbvnekpzexyjte5fi",
         "slug": "step",
-        "name": "Động cơ bước",
+        "name": "Động cơ bước lai - Step Hybrid",
         "icon": ""
       }
     ]
