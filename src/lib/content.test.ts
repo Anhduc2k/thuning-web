@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { checkPolicies, loadContent } from "./content.ts";
+import { checkPolicies, loadContent, youtubeId } from "./content.ts";
 
 const categories = JSON.parse(readFileSync(join(process.cwd(), "content/categories.json"), "utf8"));
 const product = { name: "Bộ thực hành PLC", model: "TH-1", category: "bang-tai-cong-nghiep", sub: "bang-tai-pvc", date: "2026-01-02" };
@@ -46,9 +46,26 @@ const bad: [string, () => unknown, RegExp][] = [
   ["thiếu trường bắt buộc", site({ sp: { ...product, name: "" } }), /sp\.json: trường "name" đang để trống/],
   ["trùng mã sản phẩm", site({ a: product, b: product }), /"model" "TH-1" trùng/],
   ["ảnh ngoài /uploads", site({ sp: { ...product, images: ["https://x.vn/a.jpg"] } }), /phải là ảnh tải lên/],
+  ["link video không phải YouTube", site({ sp: { ...product, videos: ["https://vimeo.com/123456"] } }), /"videos" "https:\/\/vimeo.com\/123456" không phải link video YouTube/],
   ["ảnh không tồn tại", site({ sp: { ...product, images: ["/uploads/khong-co.jpg"] } }), /không thấy file/],
 ];
 for (const [name, load, msg] of bad) test(`từ chối: ${name}`, () => assert.throws(load, msg));
+
+test("video YouTube: đọc mọi dạng link, lưu mã video", () => {
+  for (const url of [
+    "https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10s",
+    "youtube.com/watch?v=dQw4w9WgXcQ",
+    "https://youtu.be/dQw4w9WgXcQ?si=abc",
+    "https://m.youtube.com/shorts/dQw4w9WgXcQ",
+    "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "https://www.youtube.com/live/dQw4w9WgXcQ",
+    " dQw4w9WgXcQ ",
+  ]) assert.equal(youtubeId(url), "dQw4w9WgXcQ", url);
+  for (const url of ["https://www.youtube.com/channel/UC123", "https://youtu.be/ngan", "https://evil.com/watch?v=dQw4w9WgXcQ", "không phải link"])
+    assert.equal(youtubeId(url), undefined, url);
+  const { products } = site({ sp: { ...product, videos: ["https://youtu.be/dQw4w9WgXcQ", ""] } })();
+  assert.deepEqual(products[0].videos, ["dQw4w9WgXcQ"]);
+});
 
 test("từ chối: ngày không có thật, tự liên kết, danh sách rỗng", () => {
   assert.throws(site({ a: { ...product, date: "2026-02-30" } }), /ngày có thật/);

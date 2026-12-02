@@ -61,6 +61,7 @@ collections:
       - { name: projectOrder, label: Thứ tự trong Dự án kỹ thuật, widget: number, value_type: int, min: 1, required: false, hint: "Số nhỏ hiện trước (1, 2, 3…). Để trống thì xếp sau cùng, theo ngày đăng mới nhất." }
       - { name: price, label: "Giá (VNĐ, để trống = Liên hệ)", widget: number, value_type: int, min: 1, required: false }
       - { name: images, label: Ảnh sản phẩm, widget: image, multiple: true, required: false, choose_url: false, hint: "Ảnh đầu tiên là ảnh đại diện. Nên dùng ảnh vuông, nền trắng, rộng 1200–1600px (JPG/PNG/WebP)." }
+      - { name: videos, label: Video YouTube, label_singular: video, widget: list, required: false, field: { name: url, label: Link YouTube, widget: string }, hint: "Dán link YouTube (youtube.com/watch?v=…, youtu.be/…, hoặc Shorts). Video hiện ngay dưới phần Mô tả sản phẩm." }
       - { name: summary, label: Mô tả ngắn, widget: text, required: false, hint: "1–2 câu, hiện dưới tên sản phẩm và trên Google." }
       - { name: description, label: Mô tả chi tiết, widget: markdown, required: false, hint: "Để trống thì hiện đoạn giới thiệu chung của danh mục." }
       - name: highlights

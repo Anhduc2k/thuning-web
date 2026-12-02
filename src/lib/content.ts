@@ -4,6 +4,27 @@ import type { Category, Product } from "./catalog";
 import type { Post } from "./posts";
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+/** Lấy mã video (11 ký tự) từ link YouTube: youtu.be/ID, watch?v=ID, shorts/ID, embed/ID, live/ID, hoặc chính mã. Sai thì trả undefined. */
+export function youtubeId(input: string) {
+  const id = /^[\w-]{11}$/;
+  const s = input.trim();
+  if (id.test(s)) return s;
+  let u: URL;
+  try {
+    u = new URL(/^https?:\/\//i.test(s) ? s : `https://${s}`);
+  } catch {
+    return undefined;
+  }
+  const host = u.hostname.replace(/^(www|m|music)\./, "");
+  const parts = u.pathname.split("/").filter(Boolean);
+  const v =
+    host === "youtu.be" ? parts[0]
+    : host === "youtube.com" || host === "youtube-nocookie.com"
+      ? (parts[0] === "watch" ? u.searchParams.get("v") : ["shorts", "embed", "live", "v"].includes(parts[0]) ? parts[1] : undefined)
+      : undefined;
+  return v && id.test(v) ? v : undefined;
+}
 // Đường dẫn tĩnh của site: danh mục trùng tên sẽ đè mất trang.
 const RESERVED = ["admin", "uploads", "gioi-thieu", "lien-he", "tuyen-dung", "tin-tuc", "chinh-sach", "tim-kiem", "og"];
 
@@ -123,6 +144,8 @@ export function loadContent(categories: Category[], root = process.cwd()) {
       projectOrder: typeof o.projectOrder === "number" ? o.projectOrder : undefined,
       price: typeof o.price === "number" ? o.price : undefined,
       images: list(where, o, "images").map((v) => image(where, "images", v)),
+      // CMS lưu link YouTube; ở đây đổi thành mã video, link sai thì dừng build. Bỏ dòng trống.
+      videos: list(where, o, "videos").filter((v) => v !== "" && v !== null).map((v) => (typeof v === "string" && youtubeId(v)) || fail(where, "videos", `"${v}" không phải link video YouTube`)),
       summary: str(where, o, "summary", false),
       description: str(where, o, "description", false),
       highlights: list(where, o, "highlights").map((v) => {

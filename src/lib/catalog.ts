@@ -32,6 +32,7 @@ export type Product = {
   price?: number; // VNĐ; trống = "Liên hệ" (khi đó không xuất dữ liệu Product cho Google)
   date: string; // YYYY-MM-DD, dùng cho sắp xếp "Mới nhất"
   images?: string[]; // đường dẫn trong /public, ví dụ "/uploads/plc-s7-1200.jpg"; ảnh đầu = ảnh đại diện
+  videos?: string[]; // mã video YouTube (11 ký tự), hiện dưới mục "Mô tả sản phẩm"
   summary?: string; // mô tả ngắn dưới tên + meta description
   description?: string; // Markdown, mục "Mô tả sản phẩm"
   highlights?: Highlight[]; // điểm nổi bật riêng; trống thì dùng của danh mục

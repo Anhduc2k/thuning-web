@@ -7,6 +7,7 @@ import { Listing, ListingFallback, PageHead, ProductGrid, ProductMorph, ProductV
 import { Gallery, Zoom } from "@/components/gallery";
 import { Icon, iconOr } from "@/components/icons";
 import { LeadForm } from "@/components/lead-form";
+import { YouTube } from "@/components/youtube";
 import { categories, getCategory, subName } from "@/lib/catalog";
 import { renderMarkdown } from "@/lib/markdown";
 import { formatDate, getPost } from "@/lib/posts";
@@ -191,9 +192,18 @@ export default async function Page({ params, searchParams }: PageProps<"/[catego
               <p>Cấu hình chi tiết, tài liệu kỹ thuật và bài thực hành kèm theo được gửi cùng báo giá. Liên hệ để được tư vấn phương án phù hợp với nhu cầu của đơn vị bạn.</p>
             </div>
             )}
+            {/* Video YouTube nhập trong CMS, nằm ngay dưới mô tả. */}
+            {p.videos?.length ? (
+              <div className="mt-8 grid gap-6">
+                {p.videos.map((id, n) => (
+                  <YouTube key={id} id={id} title={p.videos!.length > 1 ? `${p.name} – video ${n + 1}` : `Video ${p.name}`} />
+                ))}
+              </div>
+            ) : null}
           </section>
 
-          <section id="bao-gia" className="scroll-mt-32 bg-ink p-6 text-white md:p-8">
+          {/* self-start: không giãn theo cột mô tả (mô tả + video dài thì form thành khối đen trống); màn rộng thì dính khi cuộn. */}
+          <section id="bao-gia" className="scroll-mt-32 self-start bg-ink p-6 text-white md:p-8 lg:sticky lg:top-28">
             <h2 className="text-xl font-bold">Nhận báo giá thiết bị</h2>
             <p className="mt-1 text-sm text-white/70">Chúng tôi gọi lại trong giờ làm việc để xác nhận cấu hình và gửi báo giá.</p>
             <div className="mt-5">
