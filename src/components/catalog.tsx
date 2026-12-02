@@ -192,3 +192,31 @@ export async function Listing({ basePath, category, sub, searchParams }: { baseP
 export function ListingFallback() {
   return <div className="grid grid-cols-2 gap-4 md:grid-cols-3">{Array.from({ length: 6 }, (_, i) => <div key={i} className="aspect-[4/5] animate-pulse bg-panel" />)}</div>;
 }
+
+/** Lưới danh mục con: hiện ở trang danh mục cha và giữ nguyên ở trang danh mục con (mục đang xem được tô cam). */
+export function SubNav({ category, active }: { category: string; active?: string }) {
+  const c = categories.find((x) => x.slug === category);
+  if (!c || c.subs.length === 0) return null;
+  return (
+    <nav aria-label="Danh mục con" className="mb-8">
+      <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-3">
+        {c.subs.map((s) => {
+          const on = s.slug === active;
+          return (
+            <li key={s.slug} className="w-[78%] shrink-0 snap-start sm:w-auto">
+              <Link
+                href={`/${c.slug}/${s.slug}`}
+                aria-current={on ? "page" : undefined}
+                className={`group relative flex h-full items-center gap-4 overflow-hidden rounded-lg border p-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-brand hover:shadow-[0_10px_24px_-14px_rgb(22_33_43/0.45)] ${on ? "border-brand bg-brand/5" : "border-line bg-white"}`}
+              >
+                <span className={`min-w-0 flex-1 text-[15px] font-semibold leading-snug first-letter:uppercase group-hover:text-brand ${on ? "text-brand" : "text-ink"}`}>{s.name.replace("Phòng thực hành ", "")}</span>
+                <svg aria-hidden viewBox="0 0 20 20" className={`size-5 shrink-0 transition-transform group-hover:translate-x-1 group-hover:text-brand ${on ? "text-brand" : "text-steel"}`} fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
+                <span aria-hidden className={`absolute inset-x-0 bottom-0 h-[3px] origin-left bg-brand transition-transform duration-300 group-hover:scale-x-100 ${on ? "scale-x-100" : "scale-x-0"}`} />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

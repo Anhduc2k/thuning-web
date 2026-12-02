@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { Listing, ListingFallback, PageHead, ProductGrid, ProductMorph, ProductVisual, Sidebar } from "@/components/catalog";
+import { Listing, ListingFallback, PageHead, ProductGrid, ProductMorph, ProductVisual, Sidebar, SubNav } from "@/components/catalog";
 import { Gallery, Zoom } from "@/components/gallery";
 import { Icon, iconOr } from "@/components/icons";
 import { LeadForm } from "@/components/lead-form";
@@ -67,9 +67,12 @@ export default async function Page({ params, searchParams }: PageProps<"/[catego
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 lg:grid-cols-[280px_1fr]">
           <JsonLd data={breadcrumbLd([{ name: c.name, path: `/${c.slug}` }, { name: sub.name, path: `/${c.slug}/${sub.slug}` }])} />
           <Sidebar active={c.slug} activeSub={sub.slug} />
-          <Suspense fallback={<ListingFallback />}>
-            <Listing basePath={`/${c.slug}/${sub.slug}`} category={c.slug} sub={sub.slug} searchParams={searchParams} />
-          </Suspense>
+          <div className="min-w-0">
+            <SubNav category={c.slug} active={sub.slug} />
+            <Suspense fallback={<ListingFallback />}>
+              <Listing basePath={`/${c.slug}/${sub.slug}`} category={c.slug} sub={sub.slug} searchParams={searchParams} />
+            </Suspense>
+          </div>
         </div>
       </>
     );
