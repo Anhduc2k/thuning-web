@@ -28,15 +28,19 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
         <Sidebar active={c.slug} />
         <div className="min-w-0">
           {c.subs.length > 0 && (
-            <ul className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:px-0">
-              {c.subs.map((s) => (
-                <li key={s.slug} className="shrink-0">
-                  <Link href={`/${c.slug}/${s.slug}`} className="block whitespace-nowrap rounded-full border border-line px-3.5 py-2 text-sm first-letter:uppercase hover:border-ink">
-                    {s.name.replace("Phòng thực hành ", "")}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <nav aria-label="Danh mục con" className="mb-8">
+              <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-3">
+                {c.subs.map((s) => (
+                  <li key={s.slug} className="w-[78%] shrink-0 snap-start sm:w-auto">
+                    <Link href={`/${c.slug}/${s.slug}`} className="group relative flex h-full items-center gap-4 overflow-hidden rounded-lg border border-line bg-white p-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-brand hover:shadow-[0_10px_24px_-14px_rgb(22_33_43/0.45)]">
+                      <span className="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-ink first-letter:uppercase group-hover:text-brand">{s.name.replace("Phòng thực hành ", "")}</span>
+                      <svg aria-hidden viewBox="0 0 20 20" className="size-5 shrink-0 text-steel transition-transform group-hover:translate-x-1 group-hover:text-brand" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
+                      <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-brand transition-transform duration-300 group-hover:scale-x-100" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           )}
           <Suspense fallback={<ListingFallback />}>
             <Listing basePath={`/${c.slug}`} category={c.slug} searchParams={searchParams} />
