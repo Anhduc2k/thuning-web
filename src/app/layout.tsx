@@ -32,13 +32,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <FloatingContact />
         <JsonLd data={organizationLd} />
-        <Script id="gtm-init">
+        <Script id="gtag-init">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
+gtag('config', 'G-PJX46MP3ZC');`}
         </Script>
-        <Script id="gtm" src="https://www.googletagmanager.com/gtm.js?id=GTM-K6K7PLSR" />
+        <Script id="gtag" src="https://www.googletagmanager.com/gtag/js?id=G-PJX46MP3ZC" />
       </body>
     </html>
   );
