@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
+import Script from "next/script";
 import { FloatingContact, Footer, Header } from "@/components/layout";
 import { JsonLd } from "@/components/json-ld";
 import { organizationLd, site } from "@/lib/site";
@@ -31,6 +32,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <FloatingContact />
         <JsonLd data={organizationLd} />
+        <Script id="gtm-init">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
+        </Script>
+        <Script id="gtm" src="https://www.googletagmanager.com/gtm.js?id=GTM-K6K7PLSR" />
       </body>
     </html>
   );
