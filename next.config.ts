@@ -11,8 +11,9 @@ const nextConfig: NextConfig = {
   rewrites: async () => [{ source: "/admin", destination: "/admin/index.html" }],
   // Sản phẩm biến tần từng có đường dẫn "bang-tai-…" (đổi 2026-11): giữ link cũ bằng 301.
   // Đổi đường dẫn danh mục / danh mục con thì src/proxy.ts tự lo, chỉ đổi tên file sản phẩm mới cần thêm vào đây.
-  redirects: async () =>
-    Object.entries({
+  redirects: async () => [
+    { source: "/co-khi-che-tao-may/servo-step", destination: "/co-khi-che-tao-may", statusCode: 301 as const },
+    ...Object.entries({
       "bang-tai-cao-su-gan-vau": "bien-tan-easypower-ep800-1-5kw",
       "bang-tai-con-lan-cong-nghiep": "bien-tan-easypower-ep800-2-2kw",
       "bang-tai-luoi-inox-cho-day-chuyen-san-xuat": "bien-tan-easypower-ep800-4kw",
@@ -25,6 +26,7 @@ const nextConfig: NextConfig = {
         statusCode: 301 as const,
       })),
     ),
+  ],
   turbopack: {
     rules: {
       "*.css": {

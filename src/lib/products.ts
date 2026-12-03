@@ -21,6 +21,11 @@ export function getProjects(n = 6) {
   return getProducts().filter((p) => p.project).sort((a, b) => order(a) - order(b)).slice(0, n);
 }
 
+export const MIN_SUB_PRODUCTS = 2;
+export const subProductCount = (category: string, sub: string) =>
+  getProducts().filter((p) => p.category === category && p.sub === sub).length;
+export const isSubIndexable = (category: string, sub: string) => subProductCount(category, sub) >= MIN_SUB_PRODUCTS;
+
 export const getProduct = (slug: string) => getProducts().find((p) => p.slug === slug);
 
 export function productIcon(p: Product): IconName {

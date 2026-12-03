@@ -11,7 +11,7 @@ import { YouTube } from "@/components/youtube";
 import { categories, getCategory, subName } from "@/lib/catalog";
 import { renderMarkdown } from "@/lib/markdown";
 import { formatDate, getPost } from "@/lib/posts";
-import { getProduct, getProducts, relatedProducts } from "@/lib/products";
+import { getProduct, getProducts, isSubIndexable, relatedProducts, subProductCount } from "@/lib/products";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbLd, pageMeta, site } from "@/lib/site";
 
@@ -35,8 +35,11 @@ export async function generateMetadata({ params }: PageProps<"/[category]/[slug]
   if (!r) return {};
   const path = `/${category}/${slug}`;
   if (r.sub) {
-    const n = getProducts().filter((p) => p.sub === r.sub!.slug).length;
-    return pageMeta(r.sub.name, `${r.sub.name}: ${n} thiết bị do xưởng tự thiết kế, sản xuất tại Việt Nam. Lắp đặt, bàn giao và bảo hành toàn quốc.`, path, "website", undefined, r.c.name);
+    const n = subProductCount(r.c.slug, r.sub.slug);
+    return {
+      ...pageMeta(r.sub.name, `${r.sub.name}: ${n} thiết bị do xưởng tự thiết kế, sản xuất tại Việt Nam. Lắp đặt, bàn giao và bảo hành toàn quốc.`, path, "website", undefined, r.c.name),
+      ...(!isSubIndexable(r.c.slug, r.sub.slug) && { robots: { index: false, follow: true } }),
+    };
   }
   const p = r.product!;
   return pageMeta(p.name, productDescription(p, subName(r.c, p.sub) ?? r.c.name), path, "website", p.images?.[0], r.c.name);
