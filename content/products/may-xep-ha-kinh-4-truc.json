@@ -8,11 +8,12 @@
   "featured": false,
   "bestseller": false,
   "project": true,
-  "projectOrder": null,
+  "projectOrder": 2,
   "price": null,
   "images": [
     "/uploads/pasted-image-1793868524892.webp"
   ],
+  "videos": [],
   "summary": "",
   "description": "Gantry Robot 4 trục Servo sử dụng cho nhiều ứng dụng\n\nTải đến 500kg",
   "highlights": [],
