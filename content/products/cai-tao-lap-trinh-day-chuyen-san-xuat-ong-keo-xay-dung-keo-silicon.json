@@ -1,0 +1,39 @@
+{
+  "name": "Cải tạo - lập trình dây chuyền sản xuất ống keo xây dựng - keo Silicon",
+  "model": "ctm3",
+  "category": "thiet-bi-khac",
+  "sub": "",
+  "date": "2026-12-06",
+  "isNew": false,
+  "featured": false,
+  "bestseller": false,
+  "project": true,
+  "projectOrder": null,
+  "price": null,
+  "images": [
+    "/uploads/pasted-image-1796570509527.webp",
+    "/uploads/pasted-image-1796570627770.webp"
+  ],
+  "videos": [
+    "https://www.youtube.com/shorts/EBKjOxkaAfY"
+  ],
+  "summary": "",
+  "description": "**Cải tạo & lập trình PLC – HMI dây chuyền chiết keo xây dựng, keo silicone – Tốc độ cao, chuẩn xác với 4 trục servo**\n\nDây chuyền chiết ống keo xây dựng, keo silicone cũ vận hành chậm, hay lỗi nhịp cấp vỏ – định lượng keo – đóng nắp hoặc thiếu tính linh hoạt khi thay đổi thông số? Giải pháp **cải tạo hệ thống điện điều khiển và lập trình lại PLC – HMI sử dụng 4 trục servo** giúp đồng bộ toàn bộ chu trình **tự động cấp vỏ, chiết keo và đóng nắp**, nâng cao năng suất và độ ổn định cho dây chuyền.\n\n### Điểm nổi bật của giải pháp cải tạo\n\n- **Điều khiển đồng bộ 4 trục servo:** Phối hợp nhịp nhàng các chuyển động cấp vỏ ống, định lượng/chiết keo, xoay mâm/trạm thao tác và đóng nắp với tốc độ cao, dừng điểm chính xác và hạn chế rung giật.\n- **Định lượng keo đều, đóng nắp kín khít:** Kiểm soát hành trình và tốc độ servo ổn định, giúp lượng keo bơm vào từng ống đồng đều, giảm tràn keo, hụt keo và lỗi kẹt nắp.\n- **Lập trình PLC – HMI trực quan, dễ làm chủ:** Giao diện cảm ứng HMI hiển thị rõ ràng tốc độ, sản lượng, trạng thái từng trạm và cảnh báo lỗi; dễ dàng tinh chỉnh thông số chiết, thời gian trễ và chế độ chạy tay/tự động.\n- **Tối ưu chi phí so với đầu tư máy mới:** Tận dụng khung cơ khí hiện có của dây chuyền, nâng cấp phần điều khiển và truyền động servo để bứt phá năng suất với chi phí hợp lý.\n\nGiải pháp thiết thực cho các nhà máy sản xuất keo silicone, keo xây dựng, keo dán công nghiệp và hóa chất đóng ống cần tăng tốc độ sản xuất và giảm tỷ lệ phế phẩm.\n\n_Liên hệ ngay để được khảo sát dây chuyền thực tế, tư vấn phương án cải tạo tủ điện – 4 trục servo và lập trình PLC – HMI trọn gói theo đúng năng suất mong muốn._",
+  "highlights": [],
+  "specs": [
+    {
+      "label": "Nhà sản xuất",
+      "value": "Công ty TNHH Giải pháp Tự Động Hoá ADS"
+    },
+    {
+      "label": "Xuất xứ",
+      "value": "Việt Nam"
+    },
+    {
+      "label": "Tình trạng",
+      "value": "Mới 100%"
+    }
+  ],
+  "relatedProducts": [],
+  "relatedPosts": []
+}
