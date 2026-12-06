@@ -1,0 +1,38 @@
+{
+  "name": "Máy hạ kính tự động - Hạ sản phẩm dạng tấm phẳng",
+  "model": "ctm2",
+  "category": "thiet-bi-khac",
+  "sub": "",
+  "date": "2026-12-06",
+  "isNew": false,
+  "featured": false,
+  "bestseller": false,
+  "project": false,
+  "projectOrder": null,
+  "price": null,
+  "images": [
+    "/uploads/pasted-image-1796569264653.webp"
+  ],
+  "videos": [
+    "https://www.youtube.com/watch?v=CAx0Xbi482A"
+  ],
+  "summary": "",
+  "description": "**Máy hạ kính tự động – Giải pháp hạ & trung chuyển vật liệu dạng tấm phẳng an toàn, chuẩn xác**\n\nViệc bốc dỡ và hạ các tấm kính khổ lớn từ giá dựng sang bàn cắt hoặc dây chuyền gia công bằng sức người luôn tiềm ẩn rủi ro nứt vỡ, trầy xước và mất an toàn lao động. **Máy hạ kính tự động** tích hợp hệ điều khiển **PLC – HMI** thông minh là giải pháp tối ưu giúp tự động hóa hoàn toàn khâu cấp phôi, nâng cao năng suất và bảo vệ bề mặt sản phẩm tuyệt đối.\n\n### Ưu điểm nổi bật\n\n- **Xử lý đa dạng sản phẩm dạng tấm phẳng:** Trang bị hệ thống tay nâng kết hợp giác hút chân không chuyên dụng và bàn con lăn truyền động êm ái, dễ dàng hạ các tấm kính khổ lớn, kính cường lực, gương, tấm đá nhân tạo, tấm gỗ công nghiệp hay tấm kim loại phẳng.\n- **Hệ điều khiển PLC – HMI thông minh, dễ vận hành:** Lập trình chu trình nâng – hút – hạ – chuyển phôi tự động chỉ với thao tác chạm trên màn hình HMI; hiển thị trực quan trạng thái hoạt động, dễ dàng điều chỉnh tốc độ và hành trình theo từng kích thước tấm.\n- **Kết cấu cơ khí cứng vững, hoạt động ổn định bền bỉ:** Khung máy chắc chắn, cơ cấu nâng hạ đồng bộ giúp giữ tấm vật liệu thăng bằng, chống rung lắc và vận hành liên tục 24/7 trong môi trường nhà xưởng công nghiệp.\n\nGiải pháp lý tưởng cho các nhà máy gia công kính xây dựng, kính nội thất, xưởng đá, gỗ công nghiệp và vật liệu dạng tấm cần tối ưu nhân công và chuẩn hóa dây chuyền sản xuất.\n\n_Liên hệ ngay để được tư vấn thiết kế kích thước máy, tải trọng giác hút và tích hợp đồng bộ máy hạ kính tự động vào dây chuyền của nhà máy._",
+  "highlights": [],
+  "specs": [
+    {
+      "label": "Nhà sản xuất",
+      "value": "Công ty TNHH Giải pháp Tự Động Hoá ADS"
+    },
+    {
+      "label": "Xuất xứ",
+      "value": "Việt Nam"
+    },
+    {
+      "label": "Tình trạng",
+      "value": "Mới 100%"
+    }
+  ],
+  "relatedProducts": [],
+  "relatedPosts": []
+}
