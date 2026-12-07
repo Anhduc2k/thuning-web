@@ -34,7 +34,6 @@ export function ProductCard({ product }: { product: Product }) {
     <Link href={`/${product.category}/${product.slug}`} className="reveal group flex flex-col border border-line bg-white transition duration-300 ease-out hover:-translate-y-1 hover:border-ink hover:shadow-[0_12px_24px_-12px_rgb(22_33_43/0.35)]">
       <div className="relative">
         <ProductMorph slug={product.slug}><ProductVisual product={product} className="aspect-[4/3]" /></ProductMorph>
-        <span className="absolute left-0 top-0 border-l-[3px] border-brand bg-ink/90 px-2.5 py-1 font-mono text-xs font-semibold tracking-wide text-white shadow-sm backdrop-blur-sm">{product.model}</span>
         {product.isNew && <span className="absolute right-2 top-2 bg-brand px-1.5 py-0.5 text-xs font-semibold text-white">Mới</span>}
       </div>
       <div className="flex flex-1 flex-col gap-3 border-t border-line p-4">

@@ -146,8 +146,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[catego
           )}
 
           <div>
-            <p className="font-mono text-sm text-steel">{p.model}</p>
-            <h1 className="mt-2 text-3xl font-bold leading-tight tracking-tight md:text-[2.25rem]">{p.name}</h1>
+            <h1 className="text-3xl font-bold leading-tight tracking-tight md:text-[2.25rem]">{p.name}</h1>
             {p.summary && <p className="mt-3 leading-relaxed text-steel">{p.summary}</p>}
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
               <p>Giá: <span className="text-xl font-bold text-brand">{p.price ? `${p.price.toLocaleString("vi-VN")} ₫` : "Liên hệ"}</span></p>

@@ -1,11 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
-// Video YouTube khung 16:9: ban đầu chỉ là ảnh bìa + nút ▶, bấm mới tải trình phát (trang không nặng thêm).
-// Ảnh bìa hqdefault là 4:3 có dải đen trên dưới; khung 16:9 + object-cover cắt vừa hết dải đen.
 export function YouTube({ id, title }: { id: string; title: string }) {
   const [playing, setPlaying] = useState(false);
+  useLayoutEffect(() => () => setPlaying(false), []);
   return (
     <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-ink shadow-sm">
       {playing ? (
