@@ -66,44 +66,29 @@
     "slideImage": "/uploads/pasted-image-1793852026926.webp",
     "highlights": [
       {
-        "text": "Tải nặng bền bỉ"
+        "text": "Tải nặng bền bỉ",
+        "icon": ""
       },
       {
-        "text": "2 màn hình theo dõi thông số"
+        "text": "2 màn hình theo dõi thông số",
+        "icon": ""
       },
       {
-        "text": "Màn hình có thể tháo rời, tặng kèm cáp kết nối và khay lắp mặt tủ điện"
+        "text": "Màn hình có thể tháo rời, tặng kèm cáp kết nối và khay lắp mặt tủ điện",
+        "icon": ""
       }
     ],
     "subs": [
       {
         "id": "bang-tai-cao-su",
-        "slug": "ep800-1-5kw",
-        "name": "Biến tần EasyPower EP800 - 1.5kW",
+        "slug": "ep100",
+        "name": "Biến tần đa năng nhỏ gọn EasyPower EP100",
         "icon": ""
       },
       {
         "id": "bang-tai-con-lan",
-        "slug": "ep800-2-2kw",
-        "name": "Biến tần EasyPower EP800 - 2.2kW",
-        "icon": ""
-      },
-      {
-        "id": "bang-tai-luoi-inox",
-        "slug": "ep800-4kw",
-        "name": "Biến tần EasyPower EP800 - 4kW",
-        "icon": ""
-      },
-      {
-        "id": "bang-tai-pvc",
-        "slug": "ep800-11kw",
-        "name": "Biến tần EasyPower EP800 - 11kW",
-        "icon": ""
-      },
-      {
-        "id": "bang-tai-xich",
-        "slug": "ep800-55kw",
-        "name": "Biến tần EasyPower EP800 - 55kW",
+        "slug": "ep800",
+        "name": "Biến tần tải nặng bền bỉ EasyPower EP800 - Công suất lớn",
         "icon": ""
       }
     ]
